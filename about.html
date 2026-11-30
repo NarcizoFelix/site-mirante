@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sobre a Mirante | Confecção de Fardamentos</title>
+
+<meta name="description" content="Conheça a Mirante, empresa de confecção de fardamentos profissionais, industriais, escolares e promocionais.">
+
+<style>
+:root {
+  --blue: #0646b5;
+  --blue-dark: #082d68;
+  --orange: #f47b20;
+  --light: #f4f6f9;
+  --gray: #667085;
+  --dark: #17212e;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+
+/* CABEÇALHO */
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px rgba(0,0,0,.07);
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  color: var(--blue);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.logo span {
+  display: block;
+  color: var(--dark);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: #273449;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--orange);
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 5px;
+  background: var(--orange);
+  color: white;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #db6711;
+  transform: translateY(-2px);
+}
+
+.btn-blue {
+  background: var(--blue);
+}
+
+/* BANNER INSTITUCIONAL */
+
+.page-hero {
+  background:
+    linear-gradient(90deg,
+      rgba(5,35,87,.96),
+      rgba(5,35,87,.75)),
+    url("https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1600&q=85")
+    center/cover no-repeat;
+
+  color: white;
+  padding: 100px 0;
+}
+
+.page-hero .label {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.page-hero h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  max-width: 800px;
+  margin: 18px 0;
+}
+
+.page-hero p {
+  color: #e2eaf5;
+  font-size: 18px;
+  max-width: 720px;
+}
+
+/* INTRODUÇÃO */
+
+section {
+  padding: 85px 0;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.intro-image img {
+  height: 450px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.section-label {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.intro-text h2 {
+  font-size: 38px;
+  color: var(--blue-dark);
+  line-height: 1.2;
+  margin: 14px 0 22px;
+}
+
+.intro-text p {
+  color: var(--gray);
+  margin-bottom: 17px;
+}
+
+/* PROPÓSITO */
+
+.purpose {
+  background: var(--light);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 38px;
+  color: var(--blue-dark);
+  margin: 10px 0;
+}
+
+.section-heading p {
+  max-width: 700px;
+  margin: auto;
+  color: var(--gray);
+}
+
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.purpose-card {
+  background: white;
+  border-radius: 8px;
+  padding: 35px 28px;
+  border-top: 4px solid var(--orange);
+  box-shadow: 0 5px 25px rgba(0,0,0,.04);
+}
+
+.purpose-card .number {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.purpose-card h3 {
+  color: var(--blue-dark);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.purpose-card p {
+  color: var(--gray);
+}
+
+/* ATUAÇÃO */
+
+.work {
+  background: white;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.work-image img {
+  height: 430px;
+  border-radius: 9px;
+}
+
+.work-content h2 {
+  color: var(--blue-dark);
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 12px 0 20px;
+}
+
+.work-content p {
+  color: var(--gray);
+  margin-bottom: 16px;
+}
+
+.work-list {
+  list-style: none;
+  margin: 25px 0;
+}
+
+.work-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e9ef;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.work-list li::before {
+  content: "✓";
+  color: var(--orange);
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+/* CHAMADA FINAL */
+
+.cta {
+  background: var(--blue-dark);
+  text-align: center;
+  color: white;
+}
+
+.cta h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: #d5deed;
+  margin-bottom: 28px;
+}
+
+/* RODAPÉ */
+
+footer {
+  background: #101b2a;
+  color: white;
+  padding: 45px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 35px;
+}
+
+footer h3 {
+  margin-bottom: 15px;
+}
+
+footer p,
+footer a {
+  color: #bdc8d8;
+  font-size: 14px;
+}
+
+footer a {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 20px;
+  text-align: center;
+  color: #aab6c7;
+  font-size: 13px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 999;
+  background: #20bf62;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  font-weight: bold;
+}
+
+/* CELULAR */
+
+@media(max-width: 800px) {
+  .navbar {
+    flex-direction: column;
+    padding: 18px 0;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .page-hero {
+    padding: 70px 0;
+  }
+
+  .intro-grid,
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-image img,
+  .work-image img {
+    height: 320px;
+  }
+
+  .purpose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .intro-text h2,
+  .work-content h2,
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media(max-width: 480px) {
+  nav a {
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .page-hero h1 {
+    font-size: 37px;
+  }
+
+  .whatsapp {
+    right: 12px;
+    bottom: 12px;
+    padding: 13px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="logo">
+      MIRANTE
+      <span>CONFECÇÃO DE FARDAMENTOS</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="about.html" class="active">A empresa</a>
+      <a href="index.html#produtos">Produtos</a>
+      <a href="index.html#clientes">Clientes</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- BANNER -->
+<section class="page-hero">
+  <div class="container">
+
+    <span class="label">Sobre a Mirante</span>
+
+    <h1>Mais do que uniformes.<br>
+    Identidade para empresas.</h1>
+
+    <p>
+      Conheça a Mirante e nossas soluções em confecção
+      de fardamentos e peças personalizadas.
+    </p>
+
+  </div>
+</section>
+
+<!-- APRESENTAÇÃO -->
+<section>
+  <div class="container intro-grid">
+
+    <div class="intro-image">
+      <img
+        src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85"
+        alt="Produção e desenvolvimento de vestuário">
+    </div>
+
+    <div class="intro-text">
+
+      <span class="section-label">Quem somos</span>
+
+      <h2>Uma empresa dedicada à confecção de fardamentos.</h2>
+
+      <p>
+        A Mirante é uma empresa de confecção que desenvolve
+        fardamentos e peças personalizadas para empresas,
+        instituições, equipes e diferentes segmentos.
+      </p>
+
+      <p>
+        Trabalhamos com produtos que buscam unir qualidade,
+        conforto, funcionalidade e identidade, valorizando
+        a apresentação de cada cliente.
+      </p>
+
+      <p>
+        Cada projeto representa uma oportunidade de transformar
+        necessidades em peças desenvolvidas para o dia a dia,
+        para ações promocionais ou para ambientes profissionais.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROPÓSITO E DIFERENCIAIS -->
+<section class="purpose">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Nosso propósito</span>
+
+      <h2>O que valorizamos</h2>
+
+      <p>
+        Princípios que orientam nossa proposta de trabalho
+        e a forma como desenvolvemos nossos produtos.
+      </p>
+    </div>
+
+    <div class="purpose-grid">
+
+      <article class="purpose-card">
+        <div class="number">01</div>
+        <h3>Qualidade</h3>
+        <p>
+          Atenção aos materiais, desenvolvimento,
+          acabamento e qualidade das peças.
+        </p>
+      </article>
+
+      <article class="purpose-card">
+        <div class="number">02</div>
+        <h3>Identidade</h3>
+        <p>
+          Produtos personalizados que valorizam a identidade
+          visual e a apresentação de cada empresa.
+        </p>
+      </article>
+
+      <article class="purpose-card">
+        <div class="number">03</div>
+        <h3>Compromisso</h3>
+        <p>
+          Dedicação ao desenvolvimento de soluções que atendam
+          às necessidades de cada cliente e projeto.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- NOSSA ATUAÇÃO -->
+<section class="work">
+  <div class="container work-grid">
+
+    <div class="work-content">
+
+      <span class="section-label">Nossa atuação</span>
+
+      <h2>Desenvolvemos soluções para diferentes segmentos.</h2>
+
+      <p>
+        A confecção de fardamentos é o centro da nossa atuação.
+        Trabalhamos com diferentes categorias de produtos,
+        atendendo projetos empresariais, institucionais,
+        promocionais e personalizados.
+      </p>
+
+      <ul class="work-list">
+        <li>Fardamentos industriais</li>
+        <li>Uniformes escolares</li>
+        <li>Camisetas promocionais</li>
+        <li>Ecobags e produtos personalizados</li>
+        <li>Projetos especiais de confecção</li>
+      </ul>
+
+      <a href="index.html#produtos" class="btn btn-blue">
+        Conheça nossos produtos
+      </a>
+
+    </div>
+
+    <div class="work-image">
+      <img
+        src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1000&q=85"
+        alt="Trabalho de confecção e desenvolvimento de roupas">
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+
+    <h2>Vamos desenvolver seu próximo projeto?</h2>
+
+    <p>
+      Conte com a Mirante para desenvolver fardamentos
+      e produtos personalizados para sua empresa.
+    </p>
+
+    <a href="index.html#contato" class="btn">
+      Entre em contato
+    </a>
+
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>MIRANTE</h3>
+
+        <p>
+          Confecção de fardamentos, uniformes e produtos
+          personalizados para empresas e instituições.
+        </p>
+      </div>
+
+      <div>
+        <h3>Navegação</h3>
+        <a href="index.html">Início</a>
+        <a href="about.html">A empresa</a>
+        <a href="index.html#produtos">Produtos</a>
+        <a href="index.html#clientes">Clientes</a>
+      </div>
+
+      <div>
+        <h3>Contato</h3>
+        <a href="index.html#contato">WhatsApp</a>
+        <a href="index.html#contato">Instagram</a>
+        <a href="index.html#contato">Localização</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Mirante Confecção — Todos os direitos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp"
+   href="https://wa.me/5581999999999"
+   target="_blank">
+  WhatsApp
+</a>
+
+</body>
+</html>

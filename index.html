@@ -85,9 +85,15 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 22px;
 }
 
+@media (min-width: 801px) {
+  nav {
+    margin-right: 135px;
+  }
+  
 nav a {
   color: #273449;
   font-size: 14px;
@@ -493,10 +499,6 @@ footer a {
     flex-direction: column;
     padding: 18px 0;
     gap: 15px;
-  }
-@media (min-width: 801px) {
-  nav {
-    margin-right: 135px;
   }
 }
   

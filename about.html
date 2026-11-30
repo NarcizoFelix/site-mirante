@@ -431,11 +431,39 @@ footer a {
     padding: 13px 16px;
   }
 }
+
+  
+/* SELO ABVTEX FIXO */
+.quality-badge {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 125px;
+  height: auto;
+  z-index: 9999;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .quality-badge {
+    width: 75px;
+  }
+}
+
+  
 </style>
 </head>
 
 <body>
 
+  <div class="quality-badge">
+  <img
+    src="images/selo-abvtex.png"
+    alt="Empresa aprovada — Programa ABVTEX"
+    style="width:100%; height:auto; display:block;">
+</div>
+  
 <!-- MENU -->
 <header>
   <div class="container navbar">

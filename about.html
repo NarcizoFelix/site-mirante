@@ -447,13 +447,19 @@ footer a {
   height: auto;
   z-index: 9999;
   display: block;
-  pointer-events: none;
 }
 
 @media (max-width: 800px) {
   .quality-badge {
     width: 75px;
   }
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: visible;
 }
 
 .logo img {

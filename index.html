@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -55,7 +54,8 @@ header {
   background: white;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 100;
+  overflow: visible;
   box-shadow: 0 2px 15px rgba(0,0,0,.07);
 }
 
@@ -82,6 +82,13 @@ header {
   font-weight: 600;
 }
 
+.logo img {
+  display: block;
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
 nav {
   display: flex;
   align-items: center;
@@ -93,10 +100,8 @@ nav {
   nav {
     margin-right: 100px;
   }
-
 }
 
-  
 nav a {
   color: #273449;
   font-size: 14px;
@@ -255,7 +260,6 @@ section {
   margin-top: 10px;
 }
 
-
 /* CARROSSEL DE CLIENTES */
 
 .clients-carousel {
@@ -352,9 +356,7 @@ section {
     max-height: 60px;
   }
 }
-  
-  
-  
+
 /* PRODUTOS */
 
 .products {
@@ -569,6 +571,17 @@ footer a {
   font-weight: bold;
 }
 
+/* SELO ABVTEX FIXO */
+
+.quality-badge {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 125px;
+  height: auto;
+  z-index: 9999;
+  display: block;
+}
 
 /* RESPONSIVIDADE */
 
@@ -595,6 +608,12 @@ footer a {
 
   .client-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .quality-badge {
+    width: 75px;
   }
 }
 
@@ -677,59 +696,26 @@ footer a {
     padding: 13px 16px;
   }
 }
-
-/* SELO ABVTEX FIXO */
-.quality-badge {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 125px;
-  height: auto;
-  z-index: 9999;
-  display: block;
-}
-
-@media (max-width: 800px) {
-  .quality-badge {
-    width: 75px;
-  }
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  overflow: visible;
-}
-
-.logo img {
-  display: block;
-  width: 200px;
-  height: auto;
-  object-fit: contain;
-}
-
-  
 </style>
 </head>
 
 <body>
 
-  <a href="#" class="quality-badge">
+<a href="#" class="quality-badge">
   <img
     src="images/selo-abvtex.png"
     alt="Empresa aprovada — Programa ABVTEX"
     style="width:100%; height:auto; display:block;">
 </a>
-  
+
 <!-- MENU -->
 <header>
   <div class="container navbar">
     <a href="index.html" class="logo">
-  <img
-    src="images/logo-mirante.svg"
-    alt="Mirante Confecção de Fardamentos">
-</a>
+      <img
+        src="images/logo-mirante.svg"
+        alt="Mirante Confecção de Fardamentos">
+    </a>
 
     <nav>
       <a href="#inicio">Início</a>
@@ -931,89 +917,83 @@ header {
       </p>
     </div>
 
-    
-<div class="clients-carousel">
+    <div class="clients-carousel">
 
-  <button class="clients-arrow prev"
-          type="button"
-          aria-label="Clientes anteriores"
-          onclick="moveClients(-1)">
-    &#10094;
-  </button>
+      <button class="clients-arrow prev"
+              type="button"
+              aria-label="Clientes anteriores"
+              onclick="moveClients(-1)">
+        &#10094;
+      </button>
 
-  <div class="clients-viewport">
-    <div class="clients-track" id="clientsTrack">
+      <div class="clients-viewport">
+        <div class="clients-track" id="clientsTrack">
 
-      <!-- PRIMEIRA PÁGINA -->
-      <div class="clients-page">
+          <!-- PRIMEIRA PÁGINA -->
+          <div class="clients-page">
+            <div class="client-card">
+              <img src="images/cliente01.png" alt="Cliente 01">
+            </div>
 
-        <div class="client-card">
-          <img src="images/cliente01.png" alt="Cliente 01">
+            <div class="client-card">
+              <img src="images/cliente02.png" alt="Cliente 02">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente03.png" alt="Cliente 03">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente04.png" alt="Cliente 04">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente05.png" alt="Cliente 05">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente06.png" alt="Cliente 06">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente07.png" alt="Cliente 07">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente08.png" alt="Cliente 08">
+            </div>
+          </div>
+
+          <!-- SEGUNDA PÁGINA -->
+          <div class="clients-page">
+            <div class="client-card">
+              <img src="images/cliente09.png" alt="Cliente 09">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente10.png" alt="Cliente 10">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente11.png" alt="Cliente 11">
+            </div>
+
+            <div class="client-card">
+              <img src="images/cliente12.png" alt="Cliente 12">
+            </div>
+          </div>
+
         </div>
-
-        <div class="client-card">
-          <img src="images/cliente02.png" alt="Cliente 02">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente03.png" alt="Cliente 03">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente04.png" alt="Cliente 04">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente05.png" alt="Cliente 05">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente06.png" alt="Cliente 06">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente07.png" alt="Cliente 07">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente08.png" alt="Cliente 08">
-        </div>
-
       </div>
 
-      <!-- SEGUNDA PÁGINA -->
-      <div class="clients-page">
-
-        <div class="client-card">
-          <img src="images/cliente09.png" alt="Cliente 09">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente10.png" alt="Cliente 10">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente11.png" alt="Cliente 11">
-        </div>
-
-        <div class="client-card">
-          <img src="images/cliente12.png" alt="Cliente 12">
-        </div>
-
-      </div>
+      <button class="clients-arrow next"
+              type="button"
+              aria-label="Próximos clientes"
+              onclick="moveClients(1)">
+        &#10095;
+      </button>
 
     </div>
-  </div>
-
-  <button class="clients-arrow next"
-          type="button"
-          aria-label="Próximos clientes"
-          onclick="moveClients(1)">
-    &#10095;
-  </button>
-
-</div>
-
 
   </div>
 </section>
@@ -1042,19 +1022,24 @@ header {
       <div class="contact-card">
         <h3>WhatsApp</h3>
         <p>Solicite informações e orçamentos.</p>
-        <a href="https://wa.me/5581999999999" class="btn">Conversar</a>
+        <a href="https://wa.me/5581981040516?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+           class="btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          Conversar
+        </a>
       </div>
 
       <div class="contact-card">
         <h3>Instagram</h3>
         <p>Acompanhe nossos produtos e bastidores.</p>
-        <a href="https://instagram.com/" class="btn btn-blue">Acessar Instagram</a>
+        <a href="https://instagram.com/" class="btn btn-blue" target="_blank" rel="noopener noreferrer">Acessar Instagram</a>
       </div>
 
       <div class="contact-card">
         <h3>Localização</h3>
         <p>Conheça nossa empresa e localização.</p>
-        <a href="https://maps.google.com/" class="btn btn-blue">Ver localização</a>
+        <a href="https://maps.google.com/" class="btn btn-blue" target="_blank" rel="noopener noreferrer">Ver localização</a>
       </div>
 
     </div>
@@ -1078,14 +1063,14 @@ header {
       <div>
         <h3>Navegação</h3>
         <a href="#inicio">Início</a>
-        <a href="#empresa">A empresa</a>
+        <a href="about.html">A empresa</a>
         <a href="#produtos">Produtos</a>
         <a href="#clientes">Clientes</a>
       </div>
 
       <div>
         <h3>Contato</h3>
-        <a href="#contato">WhatsApp</a>
+        <a href="https://wa.me/5581981040516?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="#contato">Instagram</a>
         <a href="#contato">Localização</a>
       </div>
@@ -1100,7 +1085,10 @@ header {
 </footer>
 
 <!-- BOTÃO WHATSAPP FIXO -->
-<a class="whatsapp" href="https://wa.me/5581999999999" target="_blank">
+<a class="whatsapp"
+   href="https://wa.me/5581981040516?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+   target="_blank"
+   rel="noopener noreferrer">
   WhatsApp
 </a>
 
@@ -1118,18 +1106,15 @@ function moveClients(direction) {
 
   currentClientPage += direction;
 
-  // Volta para a última página
   if (currentClientPage < 0) {
     currentClientPage = pages.length - 1;
   }
 
-  // Retorna à primeira página
   if (currentClientPage >= pages.length) {
     currentClientPage = 0;
   }
 
-  track.style.transform =
-    `translateX(-${currentClientPage * 100}%)`;
+  track.style.transform = `translateX(-${currentClientPage * 100}%)`;
 }
 </script>
 </body>

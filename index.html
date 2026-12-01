@@ -602,13 +602,53 @@ header {
   overflow: visible;
 }
 
+
+/* CABEÇALHO E LOGO */
+header {
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0,0,0,.07);
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .logo img {
   display: block;
-  width: 230px;
+  width: 190px;
+  max-height: 65px;
   height: auto;
   object-fit: contain;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 22px;
+  margin-right: 0;
+}
+
+nav a {
+  white-space: nowrap;
+  color: #273449;
+  font-size: 14px;
+  font-weight: 600;
 }
 
   

@@ -19,7 +19,7 @@
   --white: #fff;
 }
 
-* {
+- {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -189,11 +189,26 @@ section {
   align-items: center;
 }
 
-.intro-image img {
+.intro-image {
+  position: relative;
   height: 450px;
-  width: 100%;
-  object-fit: cover;
   border-radius: 9px;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.intro-image .intro-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.intro-image .intro-slide.active {
+  opacity: 1;
 }
 
 .section-label {
@@ -427,7 +442,7 @@ footer a {
     grid-template-columns: 1fr;
   }
 
-  .intro-image img,
+  .intro-image,
   .work-image img {
     height: 320px;
   }
@@ -511,10 +526,12 @@ footer a {
 <!-- APRESENTAÇÃO -->
 <section>
   <div class="container intro-grid">
-    <div class="intro-image">
-      <img
-        src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85"
-        alt="Produção e desenvolvimento de vestuário">
+    <div class="intro-image" id="introSlideshow">
+      <img class="intro-slide active" src="images/empresa1.jpg" alt="Mirante Confecção - Foto 1">
+      <img class="intro-slide" src="images/empresa2.jpg" alt="Mirante Confecção - Foto 2">
+      <img class="intro-slide" src="images/empresa3.jpg" alt="Mirante Confecção - Foto 3">
+      <img class="intro-slide" src="images/empresa4.jpg" alt="Mirante Confecção - Foto 4">
+      <img class="intro-slide" src="images/empresa5.jpg" alt="Mirante Confecção - Foto 5">
     </div>
 
     <div class="intro-text">
@@ -678,6 +695,22 @@ esportivos; transformando identidade em vestuário para o dia a dia.
    rel="noopener noreferrer">
   WhatsApp
 </a>
+
+<script>
+// SLIDE AUTOMÁTICO DA SEÇÃO QUEM SOMOS
+(function () {
+  const slides = document.querySelectorAll("#introSlideshow .intro-slide");
+  if (slides.length <= 1) return;
+
+  let currentIntroSlide = 0;
+
+  setInterval(() => {
+    slides[currentIntroSlide].classList.remove("active");
+    currentIntroSlide = (currentIntroSlide + 1) % slides.length;
+    slides[currentIntroSlide].classList.add("active");
+  }, 4000); // Troca a cada 4 segundos (4000ms)
+})();
+</script>
 
 </body>
 </html>

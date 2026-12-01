@@ -702,8 +702,6 @@ header {
   overflow: visible;
 }
 
-}
-
 .logo img {
   display: block;
   width: 230px;
@@ -1106,19 +1104,26 @@ header {
   WhatsApp
 </a>
 
-
+<script>
 let currentClientPage = 0;
 
 function moveClients(direction) {
   const track = document.getElementById("clientsTrack");
+
+  if (!track) return;
+
   const pages = track.querySelectorAll(".clients-page");
+
+  if (pages.length <= 1) return;
 
   currentClientPage += direction;
 
+  // Volta para a última página
   if (currentClientPage < 0) {
     currentClientPage = pages.length - 1;
   }
 
+  // Retorna à primeira página
   if (currentClientPage >= pages.length) {
     currentClientPage = 0;
   }
@@ -1126,7 +1131,6 @@ function moveClients(direction) {
   track.style.transform =
     `translateX(-${currentClientPage * 100}%)`;
 }
-  
-  
+</script>
 </body>
 </html>

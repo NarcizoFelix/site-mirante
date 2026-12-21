@@ -1209,7 +1209,7 @@ document.addEventListener("dragstart", function (e) {
 // LIMITA A RESOLUÇÃO DE VISUALIZAÇÃO APENAS NAS FOTOS DE "QUEM SOMOS"
 document.querySelectorAll("#aboutSlideshow .about-slide").forEach(function (img) {
   function limitar() {
-    const larguraMaxima = 650;
+    const larguraMaxima = 600;
     if (img.dataset.reduzida || img.naturalWidth <= larguraMaxima) return;
 
     try {

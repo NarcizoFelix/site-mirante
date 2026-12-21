@@ -19,7 +19,7 @@
   --white: #fff;
 }
 
-- {
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -43,6 +43,11 @@ img {
   width: 100%;
   display: block;
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .container {
@@ -205,6 +210,7 @@ section {
   object-fit: cover;
   opacity: 0;
   transition: opacity 0.8s ease-in-out;
+  image-rendering: pixelated;
 }
 
 .intro-image .intro-slide.active {
@@ -697,6 +703,48 @@ esportivos; transformando identidade em vestuário para o dia a dia.
 </a>
 
 <script>
+// BLOQUEIO DE BOTÃO DIREITO E ARRASTO NAS IMAGENS
+document.addEventListener("contextmenu", function (e) {
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("dragstart", function (e) {
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+
+// LIMITA A RESOLUÇÃO DE VISUALIZAÇÃO APENAS NAS FOTOS DE "QUEM SOMOS"
+document.querySelectorAll("#introSlideshow .intro-slide").forEach(function (img) {
+  function limitar() {
+    const larguraMaxima = 600;
+    if (img.dataset.reduzida || img.naturalWidth <= larguraMaxima) return;
+
+    try {
+      const proporcao = img.naturalHeight / img.naturalWidth;
+      const canvas = document.createElement("canvas");
+      canvas.width = larguraMaxima;
+      canvas.height = Math.round(larguraMaxima * proporcao);
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      img.dataset.reduzida = "true";
+      img.src = canvas.toDataURL("image/jpeg", 0.8);
+    } catch (err) {
+      // Ignora caso a imagem esteja aberta via arquivo local (file://)
+    }
+  }
+
+  if (img.complete && img.naturalWidth > 0) {
+    limitar();
+  } else {
+    img.addEventListener("load", limitar);
+  }
+});
+
 // SLIDE AUTOMÁTICO DA SEÇÃO QUEM SOMOS
 (function () {
   const slides = document.querySelectorAll("#introSlideshow .intro-slide");

@@ -47,7 +47,6 @@ img {
   -webkit-user-select: none;
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
-  image-rendering: pixelated;
 }
 
 .container {
@@ -258,6 +257,7 @@ section {
   object-fit: cover;
   opacity: 0;
   transition: opacity 0.8s ease-in-out;
+  image-rendering: pixelated;
 }
 
 .about-image .about-slide.active {
@@ -1206,41 +1206,34 @@ document.addEventListener("dragstart", function (e) {
   }
 });
 
-// LIMITA A RESOLUÇÃO DE VISUALIZAÇÃO DAS IMAGENS NA TELA
-function aplicarLimiteResolucao(seletor, larguraMaxima, formato, qualidade) {
-  document.querySelectorAll(seletor).forEach(function (img) {
-    function limitar() {
-      if (img.dataset.reduzida || img.naturalWidth <= larguraMaxima) return;
+// LIMITA A RESOLUÇÃO DE VISUALIZAÇÃO APENAS NAS FOTOS DE "QUEM SOMOS"
+document.querySelectorAll("#aboutSlideshow .about-slide").forEach(function (img) {
+  function limitar() {
+    const larguraMaxima = 565;
+    if (img.dataset.reduzida || img.naturalWidth <= larguraMaxima) return;
 
-      try {
-        const proporcao = img.naturalHeight / img.naturalWidth;
-        const canvas = document.createElement("canvas");
-        canvas.width = larguraMaxima;
-        canvas.height = Math.round(larguraMaxima * proporcao);
+    try {
+      const proporcao = img.naturalHeight / img.naturalWidth;
+      const canvas = document.createElement("canvas");
+      canvas.width = larguraMaxima;
+      canvas.height = Math.round(larguraMaxima * proporcao);
 
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-        img.dataset.reduzida = "true";
-        img.src = qualidade
-          ? canvas.toDataURL(formato, qualidade)
-          : canvas.toDataURL(formato);
-      } catch (err) {
-        // Ignora caso a imagem esteja aberta via arquivo local (file://)
-      }
+      img.dataset.reduzida = "true";
+      img.src = canvas.toDataURL("image/jpeg", 0.8);
+    } catch (err) {
+      // Ignora caso a imagem esteja aberta via arquivo local (file://)
     }
+  }
 
-    if (img.complete && img.naturalWidth > 0) {
-      limitar();
-    } else {
-      img.addEventListener("load", limitar);
-    }
-  });
-}
-
-aplicarLimiteResolucao("#aboutSlideshow .about-slide", 565, "image/jpeg", 0.8);
-aplicarLimiteResolucao(".client-card img", 260, "image/png");
-aplicarLimiteResolucao(".quality-badge img", 125, "image/png");
+  if (img.complete && img.naturalWidth > 0) {
+    limitar();
+  } else {
+    img.addEventListener("load", limitar);
+  }
+});
 
 // SLIDE AUTOMÁTICO DA SEÇÃO QUEM SOMOS
 (function () {

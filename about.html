@@ -19,7 +19,7 @@
   --white: #fff;
 }
 
-- {
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -102,7 +102,7 @@ header {
 nav {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 22px;
 }
 
@@ -116,6 +116,7 @@ nav a {
   color: #273449;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   transition: .2s;
 }
 
@@ -435,8 +436,14 @@ footer a {
   }
 
   nav {
+    width: 100%;
     justify-content: center;
-    gap: 12px 18px;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 13px;
   }
 
   .page-hero {
@@ -482,6 +489,16 @@ footer a {
     right: 12px;
     bottom: 12px;
     padding: 13px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  nav {
+    gap: 8px;
+  }
+
+  nav a {
+    font-size: 11.5px;
   }
 }
 </style>
